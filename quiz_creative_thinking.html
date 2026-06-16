@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار التفكير الإبداعي — جامعة الإسكندرية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B3A6B;
+    --gold: #C8962E;
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E8F8F0;
+    --red: #C0392B;
+    --red-light: #FDECEA;
+    --bg: #F5F6FA;
+    --card: #FFFFFF;
+    --border: #E2E5EF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(27,58,107,0.10);
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Tahoma', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--navy);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+  }
+  .site-header h1 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .site-header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+
+  /* ===== MAIN ===== */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  /* ===== START SCREEN ===== */
+  .start-screen {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .start-icon { font-size: 56px; margin-bottom: 1rem; }
+  .start-screen h2 { font-size: 26px; color: var(--navy); margin-bottom: .5rem; }
+  .start-screen p { color: var(--muted); font-size: 15px; margin-bottom: 2rem; line-height: 1.7; }
+  .start-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .info-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .info-box .val { font-size: 24px; font-weight: 700; color: var(--navy); }
+  .info-box .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .btn-start {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: .9rem 2.5rem;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    border-bottom: 3px solid var(--gold);
+  }
+  .btn-start:hover { background: #26508F; transform: translateY(-2px); }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    background: var(--border);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 8px;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 99px;
+    transition: width .4s ease;
+  }
+
+  /* ===== STATS ROW ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .stat-val { font-size: 22px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== QUESTION CARD ===== */
+  .q-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    animation: slideIn .3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .q-num { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .q-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: .3px;
+  }
+  .badge-mc { background: #EEF2FF; color: #3730A3; }
+  .badge-tf { background: #FEF3C7; color: #92400E; }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  /* ===== OPTIONS ===== */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: .8rem 1.1rem;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--text);
+    text-align: right;
+    transition: all .15s;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .opt .opt-letter {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--navy);
+    background: #F0F4FF;
+  }
+  .opt:hover:not(:disabled) .opt-letter {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .opt.correct {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: #0A5E44;
+  }
+  .opt.correct .opt-letter {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .opt.wrong {
+    border-color: var(--red);
+    background: var(--red-light);
+    color: #7B1A12;
+  }
+  .opt.wrong .opt-letter {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .opt.show-answer {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: #0A5E44;
+  }
+  .opt.show-answer .opt-letter {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .opt:disabled { cursor: default; }
+
+  /* ===== TRUE / FALSE ===== */
+  .tf-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tf-opt {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .tf-opt:hover:not(:disabled) { border-color: var(--navy); background: #F0F4FF; }
+  .tf-opt.correct { border-color: var(--green); background: var(--green-light); color: #0A5E44; }
+  .tf-opt.wrong   { border-color: var(--red); background: var(--red-light); color: #7B1A12; }
+  .tf-opt.show-answer { border-color: var(--green); background: var(--green-light); color: #0A5E44; }
+  .tf-opt:disabled { cursor: default; }
+
+  /* ===== FEEDBACK ===== */
+  .feedback {
+    margin-top: 1rem;
+    padding: .8rem 1.1rem;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+    border: 1.5px solid transparent;
+  }
+  .feedback.show { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .feedback.ok  { background: #E8F8F0; color: #0A5E44; border-color: #1D9E75; }
+  .feedback.err { background: #FDECEA; color: #7B1A12; border-color: #C0392B; }
+  .fb-icon { font-weight: 700; margin-left: 4px; }
+
+  /* ===== NAV ===== */
+  .nav-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+  .btn-next {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: .75rem 2rem;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    border-bottom: 2px solid var(--gold);
+    font-family: inherit;
+  }
+  .btn-next:hover:not(:disabled) { background: #26508F; transform: translateY(-1px); }
+  .btn-next:disabled { opacity: .4; cursor: default; transform: none; }
+
+  /* ===== RESULT ===== */
+  .result-screen {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    animation: slideIn .4s ease;
+  }
+  .result-emoji { font-size: 64px; margin-bottom: 1rem; }
+  .result-title { font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+  .result-score {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--green);
+    margin: 1rem 0 .5rem;
+  }
+  .result-pct { font-size: 18px; color: var(--muted); margin-bottom: 1.5rem; }
+  .result-msg {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .res-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+  .res-stat .val { font-size: 26px; font-weight: 700; }
+  .res-stat .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .btn-restart {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: .85rem 2.2rem;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    border-bottom: 2px solid var(--gold);
+    font-family: inherit;
+    margin: 5px;
+  }
+  .btn-restart:hover { background: #26508F; transform: translateY(-2px); }
+  .btn-restart.secondary {
+    background: var(--card);
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .btn-restart.secondary:hover { background: #F0F4FF; }
+
+  /* ===== CORRECT REVIEW ===== */
+  .review-list { text-align: right; margin-top: 1rem; }
+  .review-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .review-item:last-child { border-bottom: none; }
+  .review-dot {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .dot-ok  { background: var(--green-light); color: var(--green-dark); }
+  .dot-err { background: var(--red-light); color: var(--red); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:500px){
+    .start-info, .stats-row, .result-grid { grid-template-columns: repeat(2,1fr); }
+    .result-grid { grid-template-columns: repeat(3,1fr); }
+    .site-header { flex-direction: column; gap: .5rem; text-align: center; }
+    .container { padding: 1rem .75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <h1>اختبار مادة التفكير الإبداعي</h1>
+    <p>أ.د. محمد شاكر — كلية الفنون الجميلة — جامعة الإسكندرية</p>
+  </div>
+  <div class="header-badge">نماذج استرشادية 2025–2026</div>
+</header>
+
+<div class="container">
+  <div id="app"></div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ===== MCQ =====
+  {t:"mc",q:"تعرف التكنولوجيا بأنها ...",opts:["علم أصول الخامة","علم أصول الصنعة","علم أصول اللغة"],ans:1,exp:"التكنولوجيا هي علم أصول الصنعة — Technology is the science of craftsmanship."},
+  {t:"mc",q:"اسم السيمفونية الخامسة لبيتهوفن ...",opts:["ضربات القدر","دقات القدر","المصير القدر"],ans:0,exp:"السيمفونية الخامسة لبيتهوفن تُعرف بـ «ضربات القدر»."},
+  {t:"mc",q:"تعرف الموسيقى عند ........... بأصوات الملائكة.",opts:["اليونانيين القدماء","المصريين القدماء","الإغريق والرومان"],ans:1,exp:"المصريون القدماء هم من وصفوا الموسيقى بأصوات الملائكة، وكانوا يؤمنون بأنها تُصعّد الروح."},
+  {t:"mc",q:"........... في مرحلة الطفولة هي اللبنات الأولى لصناعة الأنفس.",opts:["الخمس سنوات","الست سنوات","السبع سنوات"],ans:2,exp:"السبع سنوات من الطفولة هي اللبنات الأولى لصناعة الأنفس."},
+  {t:"mc",q:"فيلم أوديسا الفضاء (2001) من إخراج ...",opts:["ستانلي كوبريك","رولمان بولانسيكي","جيمس كاميرون"],ans:0,exp:"فيلم 2001: أوديسة الفضاء من إخراج المبدع ستانلي كوبريك — أحد روائع تاريخ السينما."},
+  {t:"mc",q:"بنت البلد هي أحد روائع ...",opts:["بيرم التونسي","بديع خيري","سيد درويش"],ans:0,exp:"بنت البلد من أشهر أعمال الشاعر الزجال بيرم التونسي."},
+  {t:"mc",q:"ارتبط التفكير الإبداعي بفكرة ...",opts:["النهضة المبكرة","الحداثة","الخلق والابتكار"],ans:2,exp:"التفكير الإبداعي مرتبط جوهرياً بفكرة الخلق والابتكار."},
+  {t:"mc",q:"كان السبب الرئيسي في معرفة الإنسان الارتحال ...",opts:["الخوف من الحيوان","استئناس الحيوان","البحث عن المسكن"],ans:2,exp:"البحث عن المسكن والغذاء كان الدافع الرئيسي لترحال الإنسان القديم."},
+  {t:"mc",q:"«إن الموسيقى هي إحساس يفوق كل علم ويسمو فوق كل حكمة» — من أقوال ...",opts:["ديبوسي","بيتهوفن","فاجنر"],ans:1,exp:"هذه المقولة الشهيرة تنسب إلى العبقري لودفيج فان بيتهوفن."},
+  {t:"mc",q:"أول من أسس الموسيقى كعلم ...",opts:["المصريون القدماء","البطالمة","الرومان"],ans:0,exp:"المصريون القدماء هم أول من أسسوا الموسيقى كعلم منظم."},
+  {t:"mc",q:"«واصبر على هجر الحبيب فلربما عاد الوصال وللهوى أخلاق» — من أقوال الشاعر ...",opts:["محمد التلمساني","أحمد رامي","صلاح عبد الصبور"],ans:1,exp:"هذا البيت من أشعار أحمد رامي مترجم رباعيات عمر الخيام."},
+  {t:"mc",q:"عاش بيرم التونسي بمدينة ...",opts:["القاهرة","الإسكندرية","تونس"],ans:1,exp:"بيرم التونسي عاش معظم حياته في مدينة الإسكندرية وارتبط بها."},
+  {t:"mc",q:"الشجن هو ...",opts:["التأثر بانفعال","الغضب","الحزن"],ans:0,exp:"الشجن يعني التأثر بانفعال عميق، وهو أقرب للوجد والحنين."},
+  {t:"mc",q:"استخدم الإنسان القديم الجيلاتين الموجود في العظام ...",opts:["كمادة ملونة","كمادة عازلة","كمادة لاصقة"],ans:2,exp:"استخدم الإنسان القديم الجيلاتين المستخرج من غضاريف وعضلات الحيوانات كمادة لاصقة في التصوير."},
+  {t:"mc",q:"........... هو مكتشف ميكانيكية إحساس العين بنعمة الإبصار.",opts:["جوته","إسحاق نيوتن","الحسن بن الهيثم"],ans:2,exp:"الحسن بن الهيثم أثبت أن الضوء يأتي من الأجسام إلى العين وليس العكس."},
+  {t:"mc",q:"........... عالم ومخترع مسلم ولد بالأندلس.",opts:["الشابي","عباس بن فرناس","الإدريسي"],ans:1,exp:"عباس بن فرناس عالم مخترع موسوعي مسلم ولد في زمن الدولة الأموية في الأندلس."},
+  {t:"mc",q:"ينسب إليه وضع قانون الأجرام السماوية وهو صاحب كتاب الاعترافات.",opts:["يوهانس كيبلر","جيمس هنري برستيد","هيرودوت"],ans:0,exp:"يوهانس كيبلر وضع قوانين حركة الكواكب واعترف باستلهامها من المصريين القدماء."},
+  {t:"mc",q:"الإبداع هو قدرة الفرد على توليد أكبر كم من الأفكار الجديدة — هو تعريف ...",opts:["الدمياطي","الإدريسي","ابن منظور"],ans:2,exp:"هذا التعريف للإبداع ينسب إلى ابن منظور."},
+  {t:"mc",q:"«يسبح الطير أم يغنى ويشرح الحب للخميل» — من قصيدة ...",opts:["النهر الخالد","قصيدة النيل","كلمة النيل"],ans:0,exp:"هذا البيت من قصيدة «النهر الخالد»."},
+  {t:"mc",q:"«هذه الدنيا سماء أنت فيها القمر» — من قصيدة ...",opts:["لا تكذبي","أغدا ألقاك","أنت الحب"],ans:1,exp:"هذا البيت من قصيدة «أغدا ألقاك» لأحمد رامي."},
+  {t:"mc",q:"من أمثلة التفكير الإبداعي في السينما فيلم «بين السما والأرض» من إخراج ...",opts:["يوسف شاهين","شادي عبد السلام","صالح أبو سيف"],ans:0,exp:"فيلم «بين السما والأرض» من أعمال المخرج الكبير يوسف شاهين."},
+  {t:"mc",q:"فيلم المومياء من إخراج شادي عبد السلام وترتيبه في قائمة أفضل 100 فيلم عربي هو ...",opts:["الثالث","الرابع","الخامس"],ans:0,exp:"فيلم المومياء جاء في المرتبة الثالثة ضمن أفضل 100 فيلم عربي في استفتاء 2013."},
+  {t:"mc",q:"أبطال مسرحية «مصير صرصار» ...",opts:["فؤاد المهندس وشويكار","صلاح منصور وسناء جميل","محمد صبحي وسيمون"],ans:0,exp:"أبطال مسرحية «مصير صرصار» هم فؤاد المهندس وشويكار."},
+  {t:"mc",q:"قصيدة «عدى النهار» هي أحد مؤلفات الأبنودي التي قالها ...",opts:["بعد حرب 1967","أثناء حرب الاستنزاف","بعد نصر أكتوبر 1973"],ans:2,exp:"قصيدة «عدى النهار» كتبها الأبنودي بعد نصر أكتوبر 1973 احتفاءً بالانتصار."},
+  {t:"mc",q:"«ويشب في قلبي حريق ويضيع من قدمي الطريق» — من روائع الشاعر ...",opts:["أحمد شوقي","أحمد رامي","كامل الشناوي"],ans:2,exp:"هذا البيت من قصيدة «لا تكذبي» للشاعر كامل الشناوي."},
+  {t:"mc",q:"هم الذين طوروا الموسيقى الشرقية لتصبح عالمية ...",opts:["الأخوان وانلي","الأخوان رحباني","الأخوان لوميير"],ans:1,exp:"الأخوان رحباني (عاصي ومنصور) هم من طوروا الموسيقى العربية وجعلوها عالمية مع فيروز."},
+  {t:"mc",q:"كتاب «صدمة المستقبل» (Future Shock) من تأليف الكاتب الأمريكي ...",opts:["ألفين توفلر","مارك توين","ارنست همينغواي"],ans:0,exp:"كتاب «صدمة المستقبل» من تأليف المستقبلي الأمريكي ألفين توفلر."},
+  {t:"mc",q:"......... هو أول فيلسوف صيني ينجح في إقامة مذهب أخلاقي واجتماعي.",opts:["بوزا","كونفيشيوس","تشانغ"],ans:1,exp:"كونفيشيوس أول فيلسوف صيني أسس مذهباً شاملاً للسلوك الاجتماعي والأخلاقي."},
+  {t:"mc",q:"«كي لا نهلك من الواقع كان لنا الفن» — من أقوال ...",opts:["ريلكه","ألفريد نوبل","فريدريك نيتشه"],ans:2,exp:"هذه المقولة الشهيرة للفيلسوف الألماني فريدريك نيتشه."},
+  {t:"mc",q:"هناك ما يقارب من 37 فيلماً طويلاً و5 أفلام قصيرة هي حصيلة إبداع ...",opts:["صلاح أبو سيف","يوسف شاهين","هنري بركات"],ans:1,exp:"37 فيلماً طويلاً و5 قصيرة هي إنتاج المخرج العظيم يوسف شاهين."},
+  {t:"mc",q:"فيلم Barry Lyndon من إنتاج عام 1975م هو عمل المخرج ...",opts:["ستانلي كوبريك","جيمس كاميرون","ستيفن سبيلبرغ"],ans:0,exp:"فيلم «باري ليندون» من إخراج العبقري ستانلي كوبريك، صُوِّر بإضاءة الشموع فقط."},
+  {t:"mc",q:"........... اسم يُطلق على حركة فنية فرنسية جاءت بعد المدرسة التأثيرية.",opts:["المدرسة الكلاسيكية","المدرسة الواقعية","المدرسة التعبيرية"],ans:2,exp:"المدرسة التعبيرية هي الحركة الفنية الفرنسية التي جاءت بعد المدرسة التأثيرية في أواخر القرن التاسع عشر."},
+  {t:"mc",q:"كتب ......... 12 كتاباً منها «أبولو فوق القمر» و«الصحراء والأراضي الجافة».",opts:["أحمد زويل","فاروق الباز","جمال حمدان"],ans:1,exp:"الدكتور فاروق الباز عالم الجيولوجيا المصري كتب 12 كتاباً عن الفضاء والبيئة."},
+  {t:"mc",q:"أصبح الرائد نيل آرمسترونغ أول إنسان يطأ سطح القمر بعد وصولهم بـ ...",opts:["6 ساعات و39 دقيقة","7 ساعات و39 دقيقة","8 ساعات و39 دقيقة"],ans:0,exp:"آرمسترونغ خطا على سطح القمر بعد 6 ساعات و39 دقيقة من هبوط أبولو 11."},
+  {t:"mc",q:"المركبة الفضائية الأمريكية ......... هي صاحبة أول رحلة لهبوط الإنسان على سطح القمر.",opts:["أبولو 10","أبولو 11","أبولو 12"],ans:1,exp:"أبولو 11 هي المركبة التي حملت أول إنسان يهبط على القمر في يوليو 1969."},
+  {t:"mc",q:"اكتشف ......... الرقم الذهبي والنسبة الذهبية Golden Ratio.",opts:["يوهانس كيبلر","جيمس هنري برستيد","هيرودوت"],ans:0,exp:"يوهانس كيبلر اكتشف النسبة الذهبية وأدرك أن المصريين القدماء استخدموها في الأهرامات."},
+  {t:"mc",q:"له اختراعات أهمها قلم الحبر والنظارة الطبية والساعة المائية «الميقاتة».",opts:["عباس بن فرناس","الحسن بن الهيثم","أبو الحسن البكري"],ans:0,exp:"عباس بن فرناس هو مخترع قلم الحبر والنظارة الطبية والساعة المائية."},
+  {t:"mc",q:"هي التصوير بالأكاسيد الطبيعية المضاف إليها وسيط لاصق نباتي أو حيواني على الأسطح المجهزة.",opts:["الإفريسكو","الفسيفساء","التمبرا"],ans:2,exp:"التمبرا هي التصوير بالأكاسيد الطبيعية مع وسيط لاصق — ألوانها لا تتغير بالتقادم."},
+  {t:"mc",q:"تم احتساب 12 فيلماً للمخرج ......... ضمن قائمة أفضل 100 فيلم في السينما المصرية.",opts:["هنري بركات","صلاح أبو سيف","يوسف شاهين"],ans:2,exp:"12 فيلماً من أفلام يوسف شاهين ضمن أفضل 100 فيلم مصري."},
+  {t:"mc",q:"فيلم المومياء فيلم مصري من إنتاج عام ...",opts:["1959م","1969م","1979م"],ans:1,exp:"فيلم المومياء أُنتج عام 1969م من إخراج شادي عبد السلام."},
+  {t:"mc",q:"معبد حتشبسوت الجنائزي هو معبد من الأسرة ...",opts:["السادسة عشر","السابعة عشر","الثامنة عشر"],ans:2,exp:"معبد حتشبسوت من الأسرة الثامنة عشر في العصر الذهبي للحضارة المصرية."},
+  {t:"mc",q:"فنار الإسكندرية هو أحد عجائب الدنيا السبع التي شيدها ...",opts:["اليونان","البطالمة","المصريون القدماء"],ans:1,exp:"فنار الإسكندرية شيده البطالمة — أول منارة في العالم ارتفاعها 120 متراً."},
+  {t:"mc",q:"حدائق بابل المعلقة شيدت في عهد ...",opts:["نبوخذ نصر الثاني","القبانجي","عشتار"],ans:0,exp:"حدائق بابل المعلقة بناها الملك نبوخذ نصر الثاني لزوجته سميراميس — أول زراعة عمودية."},
+  {t:"mc",q:"كانت ......... منذ بدء التاريخ أول شكل من أشكال الإبداع الإنساني.",opts:["فنون النحت","فنون الرقص","العمارة"],ans:2,exp:"العمارة هي أول شكل من أشكال الإبداع الإنساني رغم أن لها وظيفة."},
+  {t:"mc",q:"الدرجات اللونية المستخدمة في فن الرسم من الناحية الفيزيقية حوالى ...... درجة.",opts:["3500","4500","5500"],ans:0,exp:"الدرجات اللونية من الناحية الفيزيقية حوالى 3500 درجة، لكن العين لا تتذكر إلا 250 درجة."},
+  {t:"mc",q:"......... هو التلوين بأي مادة ملونة على أي سطح ثابت أو متحرك.",opts:["التصوير","الطباعة","النسيج"],ans:0,exp:"التصوير Painting هو التلوين بأي مادة ملونة على أي سطح ثابت أو متحرك."},
+  {t:"mc",q:"أتقن ليوناردو دافنشي علم التشريح ورسم أكثر من ...... لوحة مفصلة.",opts:["240","250","260"],ans:0,exp:"ليوناردو رسم أكثر من 240 لوحة مفصلة في علم التشريح وكتب أكثر من 13000 كلمة."},
+  {t:"mc",q:"«ويشب في قلبي حريق ويضيع من قدمي الطريق» — من روائع الشاعر ...",opts:["أحمد شوقي","أحمد رامي","كامل الشناوي"],ans:2,exp:"هذا البيت من قصيدة «لا تكذبي» للشاعر كامل الشناوي."},
+  {t:"mc",q:"تغنت نجاة الصغيرة قصيدة «لا تكذبي» في فيلم ...",opts:["الشموع السوداء","دعاء الكروان","بين الأطلال"],ans:0,exp:"غنت نجاة الصغيرة «لا تكذبي» في فيلم «الشموع السوداء»."},
+  {t:"mc",q:"في منظومة التفكير الإبداعي وضع ......... أسس التأثيرات والعوامل النفسية للإبصار.",opts:["ألبرت أينشتين","الحسن بن الهيثم","جابر بن حيان"],ans:1,exp:"الحسن بن الهيثم هو أول من وضع أسس التأثيرات والعوامل النفسية للإبصار."},
+
+  // ===== TRUE / FALSE =====
+  {t:"tf",q:"من أقوال طه حسين: «عند الحب حياة يهون من أجلها الموت وموت تباع من أجله الحياة».",ans:true,exp:"صح — هذه المقولة منسوبة للأديب الكبير طه حسين."},
+  {t:"tf",q:"بدأ الإنسان في عصر الرعي تعميق علاقته بالتفكير الإبداعي قبل عصر الزراعة.",ans:false,exp:"خطأ — العلاقة بالتفكير الإبداعي بدأت منذ فجر التاريخ بالنشاطات اليومية الأولى، ولم تتحدد بعصر الرعي."},
+  {t:"tf",q:"التفكير الإبداعي بدأ منذ نشأة الإنسان على كوكب الأرض.",ans:true,exp:"صح — التفكير الإبداعي ملازم للإنسان منذ وجوده على الأرض."},
+  {t:"tf",q:"لم يستخدم الإنسان القديم الدماء في الأغراض التصويرية.",ans:false,exp:"خطأ — استخدم الإنسان القديم الدماء كمادة لاصقة لسرعة تجلطها في أغراض التصوير."},
+  {t:"tf",q:"رُفع الفنان بقدرته على الخلق والإبداع من العدم.",ans:false,exp:"خطأ — الخلق من العدم صفة الله وحده. الفنان يبدع من الموجود."},
+  {t:"tf",q:"بيتهوفن هو سيد الموسيقى الكلاسيكية.",ans:false,exp:"خطأ — بيتهوفن هو واضع أسس الموسيقى الرومانتيكية، وهو من نقلها من الكلاسيكية إلى الرومانتيكية."},
+  {t:"tf",q:"المُلهم لبيتهوفن بإبداعه سيمفونية ضربات القدر كان ضربات مطارق العمال بالقرب من منزله.",ans:true,exp:"صح — ضربات مطارق العمال ألهمت بيتهوفن بالموضوع الرئيسي لسيمفونيته الخامسة."},
+  {t:"tf",q:"تعتبر الإضاءة والأثاث من الدروس غير المباشرة في حياة الطفل.",ans:true,exp:"صح — البيئة المحيطة بالطفل من إضاءة وأثاث تُشكّل وعيه الجمالي بشكل غير مباشر."},
+  {t:"tf",q:"ظهور الجسم اللامع الهندسي من باطن الأرض في فيلم «أوديسا الفضاء» كان معبراً عن ظهور العصر الجليدي.",ans:false,exp:"خطأ — الجسم الهندسي رمز لتأثير كائن ذكي على تطور الإنسان من شبه قرد إلى كائن واعٍ."},
+  {t:"tf",q:"التفكير الإبداعي هو مصطلح عام يتأثر ويؤثر في العديد من مناحي المعرفة.",ans:true,exp:"صح — هذا هو التعريف الجوهري للتفكير الإبداعي في الكتاب."},
+  {t:"tf",q:"أثبت العالم ألبرت أينشتين أن الضوء يأتي من الأجسام إلى العين.",ans:false,exp:"خطأ — الحسن بن الهيثم هو من أثبت ذلك، وليس أينشتين."},
+  {t:"tf",q:"من روائع التفكير الإبداعي اختراع كاميرا التصوير الفوتوغرافي.",ans:true,exp:"صح — اختراع الكاميرا يُعدّ من أعظم ثمار التفكير الإبداعي ويُنسب أساسه إلى ابن الهيثم."},
+  {t:"tf",q:"لُقّب الفنان ليوناردو دافنشي بـ«أبو الهندسة المعمارية».",ans:true,exp:"صح — ذكر المؤرخون أنه أبو العمارة وعلوم التشييد والبناء."},
+  {t:"tf",q:"من أهم إنجازات التفكير الإبداعي هبوط يوري جاجارين على سطح القمر.",ans:false,exp:"خطأ — يوري جاجارين هو أول إنسان يصعد إلى الفضاء الخارجي. أول من هبط على القمر هو نيل آرمسترونغ."},
+  {t:"tf",q:"أحمد زويل هو عالم مصري عمل بوكالة ناسا للمشاركة في التخطيط للاستكشاف الجيولوجي للقمر.",ans:false,exp:"خطأ — هذا هو الدكتور فاروق الباز. أحمد زويل اخترع كاميرا الفمتوثانية والميكروسكوب الرباعي."},
+  {t:"tf",q:"من أشعار ريلكه: «لقد رأيت رؤوس الأشجار وكأنها جذور تشرب من السماء».",ans:true,exp:"صح — هذا البيت من أشعار الشاعر الألماني ريلكه."},
+  {t:"tf",q:"المفكر والمبدع إمحوتب هو صاحب نظرية بناء الأهرامات في التاريخ المصري القديم.",ans:true,exp:"صح — إمحوتب أول معماري موسوعي وأول من بنى هرماً (هرم زوسر المدرج بسقارة)."},
+  {t:"tf",q:"قصيدة «ولد الهدى» نموذج للتفكير الإبداعي في الشعر وهي أحد مؤلفات أحمد رامي.",ans:false,exp:"خطأ — «ولد الهدى» من قصائد أحمد شوقي أمير الشعراء، وليس أحمد رامي."},
+  {t:"tf",q:"«يا أفندي ياللي أبوك باعتك تتعلم طب» من أعمال الشاعر بيرم التونسي.",ans:false,exp:"خطأ — هذا المقطع من كلمات بديع خيري وليس بيرم التونسي."},
+  {t:"tf",q:"أحمد شوقي هو الملقب بأمير الشعراء وهو مؤلف قصيدة «ولد الهدى».",ans:true,exp:"صح — أحمد شوقي أمير الشعراء وصاحب قصيدة «ولد الهدى»."},
+  {t:"tf",q:"الحسن بن الهيثم عالم موسوعي عربي مسلم قدم إسهامات كبيرة في علم البصريات.",ans:true,exp:"صح — ابن الهيثم من أعظم علماء البصريات في تاريخ البشرية."},
+  {t:"tf",q:"عباس بن فرناس ولد في زمن الدولة العباسية في الأندلس.",ans:false,exp:"خطأ — ابن فرناس ولد في زمن الدولة الأموية في الأندلس، وليس العباسية."},
+  {t:"tf",q:"إمام المبدعين والمفكرين في عصر النهضة هو ليوناردو دا فينشي.",ans:true,exp:"صح — ليوناردو دا فينشي هو إمام المبدعين في عصر النهضة."},
+  {t:"tf",q:"مفهوم الفن التشكيلي هو استخدام لغة الشكل التي يقدم بها الفنان إنتاجه الفني.",ans:true,exp:"صح — هذا هو التعريف الدقيق لمفهوم الفن التشكيلي."},
+  {t:"tf",q:"فيلم «ملحمة الفضاء 2001» هو أحد روائع أفلام جيمس كاميرون.",ans:false,exp:"خطأ — فيلم 2001: أوديسة الفضاء من روائع المخرج ستانلي كوبريك وليس جيمس كاميرون."},
+  {t:"tf",q:"الرسم Drawing هو التعبير بالخط أو التلوين بلون واحد وأنواع الخطوط ثلاثة (تلقائي - مثالي - طبيعي).",ans:false,exp:"خطأ — الأنواع هي: التلقائي والصناعي والمثالي (وليس الطبيعي)."},
+  {t:"tf",q:"الأسطح الحاملة الثابتة هي الأسطح المعمارية كالحوائط والأسقف، والمتنقلة مثل الخشب والقماش.",ans:true,exp:"صح — تعريف صحيح لأنواع الأسطح الحاملة في فن التصوير."},
+  {t:"tf",q:"الإفريسكو (fresco) هو التصوير بالأكاسيد الجيرية على الملاط الجاف.",ans:false,exp:"خطأ — الإفريسكو يُنفَّذ على الملاط الرطب وليس الجاف، ويجب الإنهاء قبل الجفاف."},
+  {t:"tf",q:"يعتبر الباستل أحياناً وسيلة من وسائل الرسم إلى جانب التصوير.",ans:true,exp:"صح — الباستل يُعتبر وسيلة رسم إلى جانب التصوير لإمكانية الرسم به."},
+  {t:"tf",q:"فيلم Jaws (الفك المفترس) هو فيلم إثارة ورعب أمريكي من إخراج جيمس كاميرون.",ans:false,exp:"خطأ — فيلم «الفك المفترس» Jaws من إخراج ستيفن سبيلبرغ وليس جيمس كاميرون."},
+  {t:"tf",q:"الألوان الحمراء تشكل وسطاً مناسباً للهدوء النفسي.",ans:false,exp:"خطأ — الألوان الحمراء تسرع نبضات القلب وتُحدث اضطراباً. الأزرق والأخضر هما مناسبان للهدوء."},
+  {t:"tf",q:"تُستخدم حشوة الزجاج المعشق بالجص في أغراض الديكور لتخفيف حدة الضوء.",ans:true,exp:"صح — يُستخدم الزجاج المعشق بالجص لتخفيف حدة الضوء في القصور والمساجد."},
+  {t:"tf",q:"من أشهر رواد المدرسة الكلاسيكية: ليوناردو دافنشي ومايكل أنجلو ورافاييللو وتيتيان.",ans:true,exp:"صح — هؤلاء من أبرز روّاد المدرسة الكلاسيكية في الفن."},
+  {t:"tf",q:"المدرسة التعبيرية تعتمد الخيال والإلهام ولا تخضع لقيود العقل.",ans:false,exp:"خطأ — هذا وصف المدرسة الرومانسية. التعبيرية تركز على التعبير عن المشاعر الذاتية."},
+  {t:"tf",q:"وقف أدباء المدرسة التعبيرية ضد التقدم التكنولوجي وانتقدوا الوضعية في العلوم.",ans:true,exp:"صح — وقف أدباء التعبيرية ضد التقدم التكنولوجي والاستغلال في الإنتاج الصناعي."},
+  {t:"tf",q:"يرتكز الفن التكعيبي على اتخاذ الأشكال الهندسية عنصراً لبناء العمل الفني.",ans:true,exp:"صح — الفن التكعيبي يعتمد الأشكال الهندسية لبناء الأعمال الفنية."},
+  {t:"tf",q:"كانت البداية الأولى للتفكير الإبداعي في الفنون البصرية، خاصةً فن صناعة السينما.",ans:false,exp:"خطأ — البداية كانت في فنون الرسم والتصوير منذ عصور ما قبل التاريخ، قبل اختراع السينما."},
+  {t:"tf",q:"يتميز معبد حتشبسوت بتصميمه الذي يُعتبر نموذجاً للعمارة غير العضوية.",ans:false,exp:"خطأ — معبد حتشبسوت نموذج رائع للعمارة العضوية."},
+  {t:"tf",q:"تاج محل هو ضريح بديع الصنع يوجد في مدينة أجرا بالهند.",ans:true,exp:"صح — تاج محل ضريح من الرخام الأبيض في مدينة أجرا، بناه الملك شاه جيهان."},
+  {t:"tf",q:"النحت المنفصل هو الذي لا يمكن نقله من مكان إلى آخر.",ans:false,exp:"خطأ — النحت المنفصل هو الذي يمكن نقله وتحريكه. المتصل هو المرتبط بالعمارة أو الأرض."},
+  {t:"tf",q:"تقنية «الدولي زوم» (Dolly Zoom) استخدمها هيتشكوك لأول مرة في فيلم «فيرتيجو».",ans:true,exp:"صح — هيتشكوك استخدم الدولي زوم لأول مرة في السينما في فيلم «فيرتيجو» (1958)."},
+  {t:"tf",q:"أول أوبرا في التاريخ هي «عايدة» لجوزيبي فيردي.",ans:false,exp:"خطأ — أول أوبرا في التاريخ هي «دافني» لجاكوبو بيري عام 1597."},
+  {t:"tf",q:"المدرسة التنقيطية تعتمد على تقسيم الألوان إلى نقاط صغيرة ملونة.",ans:true,exp:"صح — هذا هو جوهر المدرسة التنقيطية التي أسسها الفنان جورج سوراه."},
+  {t:"tf",q:"بيتهوفن ألف معظم أعماله العظيمة بعد أن فقد سمعه تماماً.",ans:true,exp:"صح — أعماله الأكثر روعة وإتقاناً جاءت بعد إصابته بالصمم التام."},
+  {t:"tf",q:"الشعر الزجلي هو شعر كلاسيكي مقفى يلتزم بقواعد الخليل.",ans:false,exp:"خطأ — الزجل نمط شعري شعبي يخرج عن القواعد الكلاسيكية، وإن كان مبدعوه من كبار الشعراء."},
+  {t:"tf",q:"أفلاطون قال: «علموا أولادكم الفنون ثم افرغوا السجون».",ans:true,exp:"صح — هذه المقولة المشهورة لأفلاطون مؤسس أكاديمية أثينا."},
+  {t:"tf",q:"فريدريك نيتشه قال: «كي لا نهلك من الواقع كان لنا الفن».",ans:true,exp:"صح — مقولة نيتشه الشهيرة التي تُعبّر عن الفن كملاذ من قسوة الواقع."},
+  {t:"tf",q:"المصريون القدماء استخدموا الموسيقى فقط في الطقوس الجنائزية.",ans:false,exp:"خطأ — استخدموها في التسلية والطرب والطقوس الدينية والجنائزية وفي الاحتفالات."},
+  {t:"tf",q:"الهرم الأكبر (خوفو) هو الأعجوبة الأعظم بين عجائب الدنيا السبع القديمة.",ans:true,exp:"صح — الهرم الأكبر هو الأعجوبة الأعظم والوحيدة الباقية من عجائب الدنيا السبع."},
+  {t:"tf",q:"فنار الإسكندرية شيده المصريون القدماء وكان أول منارة في العالم.",ans:false,exp:"خطأ — فنار الإسكندرية شيده البطالمة (يونانيون في مصر) وليس المصريون القدماء أنفسهم."},
+  {t:"tf",q:"حدائق بابل المعلقة هي أول تجربة للزراعة العمودية في التاريخ.",ans:true,exp:"صح — تُعد حدائق بابل المعلقة أول تجربة للزراعة العمودية في التاريخ."},
+  {t:"tf",q:"الموسيقى عند اليونانيين القدماء كانت تُعتبر أصوات الملائكة.",ans:false,exp:"خطأ — هذا الوصف للمصريين القدماء وليس اليونانيين."},
+  {t:"tf",q:"تشايكوفسكي هو من ألف باليه «بحيرة البجع» و«كسارة البندق».",ans:true,exp:"صح — تشايكوفسكي ألف باليه «بحيرة البجع» و«كسارة البندق» و«الأميرة النائمة»."},
+  {t:"tf",q:"فن الباليه نشأ في فرنسا ثم انتقل إلى إيطاليا.",ans:false,exp:"خطأ — الباليه نشأ في إيطاليا أولاً ثم انتقل إلى فرنسا عن طريق كاترين دي ميديتشي."},
+  {t:"tf",q:"الرسم بالباستل لا يحتاج إلى مواد لاصقة قوية ولذلك فهو قابل للتلف بسرعة.",ans:true,exp:"صح — الباستل قابل للتلف لعدم وجود مادة لاصقة كافية، وهذا من عيوبه."},
+  {t:"tf",q:"التصوير الزيتي ظهر قبل التصوير المائي.",ans:false,exp:"خطأ — الألوان المائية من أقدم الخامات المعروفة، والتصوير الزيتي ظهر لاحقاً."},
+  {t:"tf",q:"العمارة عند المصريين القدماء كانت مجرد وظيفة ليس لها قيمة جمالية.",ans:false,exp:"خطأ — كانت العمارة تجمع بين الوظيفة والقيمة الجمالية والفلسفية."},
+  {t:"tf",q:"النحت المباشر هو النحت في الخامة الأصلية مثل الحجر أو الخشب.",ans:true,exp:"صح — النحت المباشر يتم في الخامة الطبيعية مباشرةً كالجرانيت والرخام."},
+  {t:"tf",q:"المدرسة الواقعية تهتم بالخيال والأحلام والهروب من الواقع.",ans:false,exp:"خطأ — هذا وصف المدرسة الرومانسية. الواقعية تهتم بتصوير الواقع كما هو بصدق."},
+  {t:"tf",q:"المدرسة السريالية تأثرت بنظريات فرويد في تفسير الأحلام واللاشعور.",ans:true,exp:"صح — السريالية اعتمدت على نظريات فرويد في تفسير الأحلام ودمج الواقع باللاواقع."},
+  {t:"tf",q:"المخرج ستانلي كوبريك صوَّر فيلم «باري ليندون» بإضاءة طبيعية فقط من الشموع.",ans:true,exp:"صح — كوبريك أحدث ثورة تقنية بتصوير مشاهد على ضوء الشموع فقط بدون إضاءة صناعية."},
+  {t:"tf",q:"أوبرا «عايدة» كتبها فيردي خصيصاً لمصر بمناسبة افتتاح قناة السويس.",ans:true,exp:"صح — كلّفه الخديوي إسماعيل بتأليفها لافتتاح قناة السويس عام 1869."},
+  {t:"tf",q:"التفكير الإبداعي هو عملية إرادية منظمة يُستدل عليها من آثارها.",ans:true,exp:"صح — هذا هو التعريف الدقيق للتفكير الإبداعي كما ورد في الكتاب."},
+  {t:"tf",q:"الإبداع الفني يجمع بين المهارة (الصنعة) والفكرة العقلانية (المضمون).",ans:true,exp:"صح — نصف الفن مهارة وصنعة، والنصف الآخر الفكرة العقلانية والمضمون."},
+  {t:"tf",q:"لغة الجسد تشكل حوالي 7% فقط من وسائل الاتصال بين البشر.",ans:false,exp:"خطأ — لغة الجسد تشكل 55% من الاتصال، ونبرة الصوت 38%، والكلمات 7% فقط."},
+  {t:"tf",q:"التسامح هو أساس الأديان السماوية ويحقق المساواة والعدل والحرية.",ans:true,exp:"صح — التسامح آية وهدف لكافة الأديان السماوية."},
+  {t:"tf",q:"الحسن بن الهيثم هو أول من أثبت أن الضوء يأتي من العين إلى الأجسام.",ans:false,exp:"خطأ — ابن الهيثم أثبت أن الضوء يأتي من الأجسام إلى العين (العكس تماماً)."},
+  {t:"tf",q:"«علموا أولادكم الفنون ثم أغلقوا السجون» هي أحد أقوال الفيلسوف أفلاطون.",ans:false,exp:"خطأ — المقولة الصحيحة: «علموا أولادكم الفنون ثم افرغوا السجون» (افرغوا وليس أغلقوا)."},
+  {t:"tf",q:"«لقد وضعت قانون الأجرام السماوية وليغفر الله لي سرقتي إياها من على القواعد الذهبية لتماثيل المصريين القدماء» — اعترافات يوهانس كيبلر.",ans:true,exp:"صح — هذا اعتراف كيبلر الشهير الوارد في كتابه «الاعترافات»."},
+  {t:"tf",q:"قام الاتحاد السوفيتي بإطلاق المركبة الفضائية «سبوتنك 3» وبها الكلبة «لايكا» أول كائن حي يصعد للفضاء.",ans:false,exp:"خطأ — الكلبة لايكا كانت على متن سبوتنك 2 عام 1957 وليس سبوتنك 3."},
+  {t:"tf",q:"أحمد زويل هو مخترع الميكروسكوب الرباعي الذي يكبر المادة 1 إلى تريليون.",ans:true,exp:"صح — الميكروسكوب الرباعي من اختراعات أحمد زويل ويكبر المادة 1 إلى تريليون."},
+  {t:"tf",q:"فيلم المومياء من إنتاج 1966م.",ans:false,exp:"خطأ — فيلم المومياء من إنتاج عام 1969م."},
+  {t:"tf",q:"فيلم المومياء من إخراج شادي عبد السلام وترتيبه الثالث في أفضل 100 فيلم مصري.",ans:true,exp:"صح — المومياء في المرتبة الثالثة وهو من إخراج شادي عبد السلام."},
+];
+
+let questions = [];
+let current = 0, score = 0, answered = 0;
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+function startQuiz(){
+  questions = shuffle(ALL_QUESTIONS).slice(0,30);
+  current=0; score=0; answered=0;
+  render();
+}
+
+function render(){
+  if(current >= questions.length){ showResult(); return; }
+  const q = questions[current];
+  const pct = Math.round(current / questions.length * 100);
+  const letters = ['أ','ب','ج','د'];
+
+  let optsHTML = '';
+  if(q.t === 'mc'){
+    optsHTML = `<div class="options">`;
+    q.opts.forEach((o,i) => {
+      optsHTML += `<button class="opt" id="opt${i}" onclick="answerMC(${i})">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${o}</span>
+      </button>`;
+    });
+    optsHTML += `</div>`;
+  } else {
+    optsHTML = `<div class="tf-opts">
+      <button class="tf-opt" id="opt_true" onclick="answerTF(true)">✓ &nbsp; صح</button>
+      <button class="tf-opt" id="opt_false" onclick="answerTF(false)">✗ &nbsp; خطأ</button>
+    </div>`;
+  }
+
+  document.getElementById('app').innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>السؤال ${current+1} من ${questions.length}</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:${pct}%"></div></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--navy)">${current+1}</div>
+        <div class="stat-lbl">السؤال الحالي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--green)">${score}</div>
+        <div class="stat-lbl">إجابات صحيحة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--red)">${answered - score}</div>
+        <div class="stat-lbl">إجابات خاطئة</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num">سؤال ${current+1} / ${questions.length}</span>
+        <span class="q-badge ${q.t==='mc'?'badge-mc':'badge-tf'}">${q.t==='mc'?'اختيار من متعدد':'صح أم خطأ'}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${optsHTML}
+      <div class="feedback" id="fb"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-next" id="nextbtn" onclick="next()" disabled>
+        ${current+1 < questions.length ? 'السؤال التالي ←' : 'عرض النتيجة ✓'}
+      </button>
+    </div>
+  `;
+}
+
+function showFeedback(correct, exp){
+  const fb = document.getElementById('fb');
+  fb.className = 'feedback show ' + (correct ? 'ok' : 'err');
+  fb.innerHTML = `<span class="fb-icon">${correct ? '✓' : '✗'}</span> ${exp}`;
+  document.getElementById('nextbtn').disabled = false;
+}
+
+function answerMC(idx){
+  const q = questions[current];
+  if(!document.getElementById('nextbtn').disabled) return;
+  answered++;
+  const correct = idx === q.ans;
+  if(correct) score++;
+  document.querySelectorAll('.opt').forEach((o,i) => {
+    o.disabled = true;
+    if(i === q.ans) o.classList.add(correct && i===idx ? 'correct' : 'show-answer');
+    else if(i === idx && !correct) o.classList.add('wrong');
+  });
+  showFeedback(correct, q.exp);
+}
+
+function answerTF(val){
+  const q = questions[current];
+  if(!document.getElementById('nextbtn').disabled) return;
+  answered++;
+  const correct = val === q.ans;
+  if(correct) score++;
+  document.getElementById('opt_true').disabled = true;
+  document.getElementById('opt_false').disabled = true;
+  if(q.ans === true){
+    document.getElementById('opt_true').classList.add('correct');
+    if(!correct) document.getElementById('opt_false').classList.add('wrong');
+  } else {
+    document.getElementById('opt_false').classList.add('correct');
+    if(!correct) document.getElementById('opt_true').classList.add('wrong');
+  }
+  showFeedback(correct, q.exp);
+}
+
+function next(){ current++; render(); }
+
+function showResult(){
+  const pct = Math.round(score / questions.length * 100);
+  let grade, emoji;
+  if(pct >= 90){ grade = 'ممتاز! أنت متفوق في المادة 🏆'; emoji = '🌟'; }
+  else if(pct >= 75){ grade = 'جيد جداً! استمر في المذاكرة 👏'; emoji = '👏'; }
+  else if(pct >= 60){ grade = 'جيد — راجع النقاط التي أخطأت فيها 📚'; emoji = '📚'; }
+  else { grade = 'راجع الكتاب بتأنٍّ وأعد المحاولة 💪'; emoji = '💪'; }
+
+  let color = pct>=75 ? 'var(--green)' : pct>=60 ? 'var(--gold)' : 'var(--red)';
+
+  document.getElementById('app').innerHTML = `
+    <div class="result-screen">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">${grade}</div>
+      <div class="result-score" style="color:${color}">${score} / ${questions.length}</div>
+      <div class="result-pct">نسبة النجاح: ${pct}%</div>
+      <div class="result-msg">
+        أجبت على <strong>${score}</strong> سؤالاً بشكل صحيح<br>
+        وأخطأت في <strong>${questions.length-score}</strong> سؤالاً<br>
+        من إجمالي <strong>${questions.length}</strong> سؤالاً
+      </div>
+      <div class="result-grid">
+        <div class="res-stat">
+          <div class="val" style="color:var(--green)">${score}</div>
+          <div class="lbl">صحيح</div>
+        </div>
+        <div class="res-stat">
+          <div class="val" style="color:var(--red)">${questions.length - score}</div>
+          <div class="lbl">خطأ</div>
+        </div>
+        <div class="res-stat">
+          <div class="val" style="color:var(--navy)">${pct}%</div>
+          <div class="lbl">النسبة</div>
+        </div>
+      </div>
+      <button class="btn-restart" onclick="startQuiz()">🔄 أعد الاختبار بأسئلة جديدة</button>
+      <button class="btn-restart secondary" onclick="showStartScreen()">🏠 الصفحة الرئيسية</button>
+    </div>`;
+}
+
+function showStartScreen(){
+  document.getElementById('app').innerHTML = `
+    <div class="start-screen">
+      <div class="start-icon">🎓</div>
+      <h2>اختبار التفكير الإبداعي</h2>
+      <p>
+        نماذج استرشادية معتمدة على أسئلة الامتحانات الفعلية<br>
+        ومحتوى كتاب د. محمد شاكر — جامعة الإسكندرية
+      </p>
+      <div class="start-info">
+        <div class="info-box">
+          <div class="val">70+</div>
+          <div class="lbl">سؤال في البنك</div>
+        </div>
+        <div class="info-box">
+          <div class="val">30</div>
+          <div class="lbl">سؤال لكل جلسة</div>
+        </div>
+        <div class="info-box">
+          <div class="val">2</div>
+          <div class="lbl">نوع أسئلة</div>
+        </div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ←</button>
+    </div>`;
+}
+
+showStartScreen();
+</script>
+</body>
+</html>
